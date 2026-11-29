@@ -34,6 +34,8 @@ Python script: `nextdns_sync.py` needs `requests`.
 
 ### nextdns_sync.py
 
+The `systemd/nextdns-sync.service` and `.timer` units run `sync` daily at 09:00 UTC.
+
 | Variable | Purpose |
 | --- | --- |
 | `NEXTDNS_API_KEY` | NextDNS API key |
