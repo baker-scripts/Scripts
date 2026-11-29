@@ -1,0 +1,10 @@
+[Unit]
+Description=NextDNS profile sync (daily 4am CDT = 9am UTC)
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Sync NextDNS profiles (Main → RPM, Betsy, Leona, Hurley, Tailnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Environment=OP_CONNECT_HOST=http://127.0.0.1:8888
+EnvironmentFile=/etc/op-connect.env
+WorkingDirectory=/mnt/data/_development/baker-scripts/Scripts
+ExecStart=/usr/bin/op run --env-file=/mnt/data/_development/baker-scripts/Scripts/.env.nextdns -- /usr/bin/python3 nextdns_sync.py sync
+StandardOutput=journal
+StandardError=journal
