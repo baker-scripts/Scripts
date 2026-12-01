@@ -99,6 +99,13 @@ Use the managed SeerrTV row on Google TV and Shield manifests and a pinned APK r
 - Scripts pass ShellCheck and shfmt (pre-commit).
 - No domains, emails, IPs, or site-specific paths in committed code.
 
+## Development
+
+Run `pre-commit install` once per clone to install the commit and push hooks.
+
+- Commit hooks run the same lint, format, and validation checks as CI.
+- Run everything with `pre-commit run --all-files --hook-stage pre-push`.
+
 ## Contributing
 
 Issues and pull requests welcome. See the [contributing guidelines](https://github.com/baker-scripts/.github/blob/main/CONTRIBUTING.md) and [open an issue](https://github.com/baker-scripts/Scripts/issues) to discuss larger changes.
