@@ -1,5 +1,5 @@
 [Unit]
-Description=Sync NextDNS profiles (Main → RPM, Betsy, Leona, Hurley, Tailnet)
+Description=Sync NextDNS profiles from the main profile to the others
 After=network-online.target
 Wants=network-online.target
 
@@ -8,7 +8,9 @@ Type=oneshot
 User=root
 Environment=OP_CONNECT_HOST=http://127.0.0.1:8888
 EnvironmentFile=/etc/op-connect.env
-WorkingDirectory=/mnt/data/_development/baker-scripts/Scripts
-ExecStart=/usr/bin/op run --env-file=/mnt/data/_development/baker-scripts/Scripts/.env.nextdns -- /usr/bin/python3 nextdns_sync.py sync
+# Clone path. Override it with a NEXTDNS_SYNC_DIR= line in /etc/default/nextdns-sync.
+Environment=NEXTDNS_SYNC_DIR=/opt/Scripts
+EnvironmentFile=-/etc/default/nextdns-sync
+ExecStart=/usr/bin/op run --env-file=${NEXTDNS_SYNC_DIR}/.env.nextdns -- /usr/bin/python3 ${NEXTDNS_SYNC_DIR}/nextdns_sync.py sync
 StandardOutput=journal
 StandardError=journal
